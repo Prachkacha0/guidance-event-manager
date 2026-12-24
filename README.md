@@ -12,8 +12,8 @@
 | สมาชิก | Claude Code | Codex | งาน Sprint 1 |
 |---|---|---|---|
 | วรัญญา | `/gem-waranya-pm` | `$gem-waranya-pm` | GEM-01, GEM-07 |
-| คฑาวุฒิ | `/gem-kathawut-auth` | `$gem-kathawut-auth` | GEM-00, GEM-02, GEM-04 |
-| ธิติมา | `/gem-thitima-database` | `$gem-thitima-database` | GEM-03, GEM-10 |
+| คฑาวุฒิ | `/gem-kathawut-auth` | `$gem-kathawut-auth` | GEM-00 (เสนอ), GEM-02, GEM-04 |
+| ธิติมา | `/gem-thitima-database` | `$gem-thitima-database` | GEM-03, GEM-10 (เสนอ) |
 | แพรทิวา | `/gem-praethiwa-frontend` | `$gem-praethiwa-frontend` | GEM-05, GEM-06 |
 | ปรัชคฌา | `/gem-prachkacha-registration` | `$gem-prachkacha-registration` | GEM-08, GEM-09 |
 

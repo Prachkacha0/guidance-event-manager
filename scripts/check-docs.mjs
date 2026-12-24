@@ -57,6 +57,52 @@ for (const skill of skills.filter((s) => mirror.includes(s))) {
   if (!read('AGENTS.md').includes(skill)) errors.push(`${skill}: ไม่อยู่ใน AGENTS.md`);
 }
 
+// เจ้าของงาน, Test ID และผู้รีวิวใน skill ต้องตรงกับ backlog และ team-rules
+const members = {
+  วรัญญา: 'gem-waranya-pm',
+  คฑาวุฒิ: 'gem-kathawut-auth',
+  ธิติมา: 'gem-thitima-database',
+  แพรทิวา: 'gem-praethiwa-frontend',
+  ปรัชคฌา: 'gem-prachkacha-registration',
+};
+const skillOf = (name) => read(`.claude/skills/${members[name]}/SKILL.md`);
+const testOwner = new Map();
+const gates = new Map();
+for (const line of read('docs/backlog.md').split('\n').filter((l) => /^\| GEM-\d+ \|/.test(l))) {
+  const cells = line.split('|').slice(1, -1).map((c) => c.trim());
+  const [id, , , ownerCell, , branch, gate, tests] = cells;
+  if (cells.length !== 8) errors.push(`backlog ${id}: จำนวนคอลัมน์ผิด`);
+  const owner = Object.keys(members).find((n) => ownerCell.startsWith(n));
+  if (!owner) {
+    errors.push(`backlog ${id}: ไม่รู้จักเจ้าของ`);
+    continue;
+  }
+  const handle = members[owner].split('-')[1];
+  if (!branch.includes(`/${handle}/${id}-`)) errors.push(`backlog ${id}: branch ไม่ตรงกับเจ้าของ`);
+  if (!skillOf(owner).includes(id)) errors.push(`${members[owner]}: ไม่มี ${id}`);
+  const readme = read('README.md').split('\n').find((l) => l.startsWith(`| ${owner} |`));
+  if (!readme?.includes(id)) errors.push(`README: ${owner} ไม่มี ${id}`);
+  for (const [tc] of tests.matchAll(/TC-\d+/g)) {
+    if (testOwner.has(tc)) errors.push(`backlog: ${tc} มีเจ้าของซ้ำ`);
+    testOwner.set(tc, owner);
+    if (!skillOf(owner).includes(tc)) errors.push(`${members[owner]}: ไม่มี ${tc}`);
+  }
+  gates.set(id, gate);
+}
+for (const tc of [...known].filter((k) => k.startsWith('TC-')))
+  if (!testOwner.has(tc)) errors.push(`${tc}: ไม่มีงานรับผิดชอบ`);
+for (const [, author, reviewer] of read('docs/team-rules.md').matchAll(/^\| (\S+) \| (\S+) \|$/gm)) {
+  if (!members[author] || !members[reviewer]) continue;
+  if (author === reviewer) errors.push(`team-rules: ${author} รีวิวตัวเอง`);
+  if (!skillOf(author).includes(`ผู้รีวิวคือ${reviewer}`)) errors.push(`${members[author]}: ผู้รีวิวไม่ตรงกับ team-rules`);
+}
+// คำถามที่ระบุว่ากระทบงานใด งานนั้นหรือ skill ของเจ้าของต้องอ้างกลับ
+for (const id of gates.keys())
+  for (const [oq] of gates.get(id).matchAll(/OQ-\d+/g)) {
+    const row = read('docs/decisions.md').split('\n').find((l) => l.startsWith(`| ${oq} |`));
+    if (row && !row.includes(id)) errors.push(`decisions ${oq}: ไม่ได้ระบุว่ากระทบ ${id}`);
+  }
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
