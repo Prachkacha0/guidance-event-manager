@@ -9,3 +9,5 @@ coverage/
 *.dump
 .DS_Store
 .claude/settings.local.json
+*credential*.json
+*client*secret*.json

@@ -37,6 +37,7 @@ git merge --no-edit main
 | `apps/api/src/modules/announcements/`, `apps/web/src/features/announcements/` | วรัญญา |
 | `apps/api/src/modules/auth/`, `users/`, `audit/`; `apps/web/src/features/auth/`, `admin/` | คฑาวุฒิ |
 | `apps/api/src/app.*`, root config, `package.json`, lockfile, Dockerfile, compose, CI | คฑาวุฒิ |
+| `docs/sso-kmutnb.md` | คฑาวุฒิ |
 | `db/` (migrations, seed), `docs/data-model.md` | ธิติมา |
 | `docs/test-cases.md`, `tests/integration/` | ธิติมา (ทุกคนเพิ่มกรณีของงานตนผ่าน PR ได้) |
 | `apps/web/src/components/`, `styles/`, router, layout | แพรทิวา |

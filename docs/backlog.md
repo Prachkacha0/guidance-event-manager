@@ -10,7 +10,7 @@
 | GEM-01 | ยืนยันความต้องการและขอบเขตกับลูกค้า | FR-01, FR-02, FR-07 | วรัญญา | 6 | `docs/waranya/GEM-01-scope` | ทันที | - |
 | GEM-02 | ตรวจสิทธิ์เชื่อมต่อ ICIT, แหล่งข้อมูลกลุ่มเป้าหมาย, บริการอีเมล | FR-02, FR-11, NFR-01, NFR-02 | คฑาวุฒิ | 4 | `docs/kathawut/GEM-02-icit-access` | ทันที | - |
 | GEM-03 | ออกแบบฐานข้อมูลและ migration พร้อม unique constraint | NFR-03, NFR-04 | ธิติมา | 8 | `feat/thitima/GEM-03-schema` | ออกแบบ: ทันที; migration: GEM-00 | TC-02, TC-03 |
-| GEM-04 | API login, RBAC, ทดสอบเข้า URL ตรง | FR-02, FR-07, SCR-02, SCR-11 | คฑาวุฒิ | 8 | `feat/kathawut/GEM-04-auth-rbac` | GEM-00, GEM-03 | TC-04, TC-05, TC-06 |
+| GEM-04 | API login, RBAC, ทดสอบเข้า URL ตรง | FR-02, FR-07, SCR-02, SCR-11 | คฑาวุฒิ | 8 | `feat/kathawut/GEM-04-auth-rbac` | GEM-00, GEM-03 | TC-04, TC-05, TC-06, TC-19, TC-20 |
 | GEM-05 | หน้าแรกสาธารณะ รายการ และรายละเอียด | FR-12, SCR-01 | แพรทิวา | 8 | `feat/praethiwa/GEM-05-public-pages` | GEM-00 | TC-07, TC-08 |
 | GEM-06 | หน้าสร้าง/ตั้งค่าโครงการพร้อม API | FR-01, SCR-03 | แพรทิวา | 8 | `feat/praethiwa/GEM-06-project-management` | GEM-03, GEM-04 | TC-09, TC-10 |
 | GEM-07 | ฟอร์มประกาศ เลือกเป้าหมาย ดูตัวอย่าง สั่งเผยแพร่ | FR-11, SCR-13, SCR-14 | วรัญญา | 10 | `feat/waranya/GEM-07-announcements` | GEM-04, GEM-06, contract ของ GEM-08 | TC-11, TC-12 |

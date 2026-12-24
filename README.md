@@ -21,7 +21,7 @@
 
 ## เอกสาร
 
-[กติกาทีม](docs/team-rules.md) · [ความต้องการ](docs/requirements.md) · [Backlog](docs/backlog.md) · [คำถามและคำตัดสิน](docs/decisions.md) · [ฐานข้อมูล](docs/data-model.md) · [API](docs/api-contract.md) · [กรณีทดสอบ](docs/test-cases.md)
+[กติกาทีม](docs/team-rules.md) · [ความต้องการ](docs/requirements.md) · [Backlog](docs/backlog.md) · [คำถามและคำตัดสิน](docs/decisions.md) · [KMUTNB SSO](docs/sso-kmutnb.md) · [ฐานข้อมูล](docs/data-model.md) · [API](docs/api-contract.md) · [กรณีทดสอบ](docs/test-cases.md)
 
 ## แก้ skill
 
