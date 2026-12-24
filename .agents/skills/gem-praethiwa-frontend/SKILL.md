@@ -42,6 +42,7 @@ GEM-05 ตรวจด้วย TC-07, TC-08 ส่วน GEM-06 ตรวจด
 ใช้ตาม `docs/external-skills.md` ถ้าขัดกับไฟล์นี้หรือ team-rules ให้ยึดกติกาทีม
 
 - เริ่มด้วย `ui-ux-pro-max` แบบ `--design-system --persist` ครั้งเดียว เก็บใน `design-system/` แล้ว merge ก่อนให้คนอื่นใช้
+- ฟอนต์ที่เครื่องมือแนะนำมักไม่มีอักษรไทย เช่น Inter ให้เปลี่ยนเป็นฟอนต์ที่รองรับ เช่น Noto Sans Thai, IBM Plex Sans Thai หรือ Sarabun ก่อนบันทึก design system
 - ทำหน้าจอ: `frontend-design` ภายใต้ design system นั้น
 - ก่อนส่ง: ค้น `ui-ux-pro-max` เรื่อง accessibility และ form
 - ก่อนบอกว่าเสร็จ: `verification-before-completion`
