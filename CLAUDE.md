@@ -2,4 +2,4 @@
 
 @AGENTS.md
 
-Skill ของสมาชิกแต่ละคนอยู่ใน `.claude/skills/` ให้ใช้เฉพาะของผู้ใช้ปัจจุบัน
+Skill อยู่ใน `.claude/skills/` ใช้ `gem-*` เฉพาะของผู้ใช้ปัจจุบัน ส่วนสกิลภายนอกใช้ตาม `docs/external-skills.md`

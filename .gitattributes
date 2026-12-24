@@ -1,1 +1,5 @@
 * text=auto eol=lf
+
+# สกิลภายนอกเก็บตามต้นฉบับ
+.claude/skills/** -whitespace
+.agents/skills/** -whitespace

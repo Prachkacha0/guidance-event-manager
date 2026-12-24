@@ -19,6 +19,10 @@
 
 ตัวอย่าง: `/gem-thitima-database เริ่ม GEM-03`
 
+## สกิลภายนอก
+
+มี Superpowers, `ui-ux-pro-max` และ `frontend-design` มาใน repo แล้ว ใช้ได้ทั้ง Claude Code และ Codex ดูวิธีเรียกและกติกาที่ [external-skills](docs/external-skills.md)
+
 ## เอกสาร
 
 [กติกาทีม](docs/team-rules.md) · [ความต้องการ](docs/requirements.md) · [Backlog](docs/backlog.md) · [คำถามและคำตัดสิน](docs/decisions.md) · [KMUTNB SSO](docs/sso-kmutnb.md) · [ฐานข้อมูล](docs/data-model.md) · [API](docs/api-contract.md) · [กรณีทดสอบ](docs/test-cases.md)

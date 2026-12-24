@@ -46,6 +46,15 @@ description: Use when คฑาวุฒิ (Kathawut) or their AI works in Guid
 
 GEM-00 ตรวจด้วย TC-01 ส่วน GEM-04 ตรวจด้วย TC-04, TC-05, TC-06, TC-19, TC-20 โดย TC-05 ไล่ทุก endpoint ที่จำกัดสิทธิ์เท่าที่มีในตอนนั้น และตรวจซ้ำครบทุก endpoint ใน GEM-10 ผู้รีวิวคือปรัชคฌา ผลที่ได้จาก `MOCK` ไม่นับเป็นผลของ SSO จริง ถ้ายังไม่มี credentials ให้รายงานส่วน SSO จริงเป็น `BLOCKED`
 
+## สกิลเสริม
+
+ใช้ตาม `docs/external-skills.md` ถ้าขัดกับไฟล์นี้หรือ team-rules ให้ยึดกติกาทีม
+
+- login และ RBAC: `test-driven-development` เริ่มจากกรณีที่ต้องถูกปฏิเสธ
+- SSO หรือ Docker มีปัญหา: `systematic-debugging`
+- หน้า login และหน้าจัดการสิทธิ์: `ui-ux-pro-max` โดยใช้ design system ของแพรทิวา
+- ก่อนบอกว่าเสร็จ: `verification-before-completion`
+
 ## จบงาน
 
 อัปเดต `docs/reports/kathawut.md`, push branch และเปิด PR ตาม template ให้ PM merge คุณเป็นผู้รีวิว PR ของวรัญญา

@@ -45,6 +45,15 @@ description: Use when ปรัชคฌา (Prachkacha) or their AI works in Gu
 
 GEM-08 ตรวจด้วย TC-13, TC-14 ส่วน GEM-09 ตรวจด้วย TC-15, TC-16, TC-17, TC-18 โดย TC-15 และ TC-16 ต้องยิงพร้อมกันจริงกับ PostgreSQL ผู้รีวิวคือธิติมา
 
+## สกิลเสริม
+
+ใช้ตาม `docs/external-skills.md` ถ้าขัดกับไฟล์นี้หรือ team-rules ให้ยึดกติกาทีม
+
+- โควตาและคิว: `writing-plans` แล้ว `test-driven-development` เริ่มจาก TC-15 และ TC-16
+- race condition หรือ worker ค้าง: `systematic-debugging`
+- ฟอร์มสมัคร: `ui-ux-pro-max` โดยใช้ design system ของแพรทิวา
+- ก่อนบอกว่าเสร็จ: `verification-before-completion`
+
 ## จบงาน
 
 อัปเดต `docs/reports/prachkacha.md`, push branch และเปิด PR ตาม template ให้ PM merge คุณเป็นผู้รีวิว PR ของคฑาวุฒิและธิติมา

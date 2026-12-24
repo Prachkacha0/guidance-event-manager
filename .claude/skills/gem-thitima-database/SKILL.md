@@ -39,6 +39,15 @@ migration ที่ merge แล้วห้ามแก้ ให้เพิ�
 
 GEM-03 ตรวจด้วย TC-02, TC-03 และ GEM-10 ตรวจทุก TC ผู้รีวิวคือปรัชคฌา
 
+## สกิลเสริม
+
+ใช้ตาม `docs/external-skills.md` ถ้าขัดกับไฟล์นี้หรือ team-rules ให้ยึดกติกาทีม
+
+- ก่อนเขียน migration: `writing-plans`
+- constraint และการทดสอบพร้อมกัน: `test-driven-development`
+- test ไม่เสถียร: `systematic-debugging`
+- ก่อนบอกว่าเสร็จ: `verification-before-completion`
+
 ## จบงาน
 
 อัปเดต `docs/reports/thitima.md`, push branch และเปิด PR ตาม template ให้ PM merge คุณเป็นผู้รีวิว PR ของปรัชคฌา

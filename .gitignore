@@ -11,3 +11,5 @@ coverage/
 .claude/settings.local.json
 *credential*.json
 *client*secret*.json
+__pycache__/
+.superpowers/

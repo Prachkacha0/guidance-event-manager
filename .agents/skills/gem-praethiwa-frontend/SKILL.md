@@ -37,6 +37,15 @@ description: Use when แพรทิวา (Praethiwa) or their AI works in Gui
 
 GEM-05 ตรวจด้วย TC-07, TC-08 ส่วน GEM-06 ตรวจด้วย TC-09, TC-10 ผู้รีวิวคือวรัญญา
 
+## สกิลเสริม
+
+ใช้ตาม `docs/external-skills.md` ถ้าขัดกับไฟล์นี้หรือ team-rules ให้ยึดกติกาทีม
+
+- เริ่มด้วย `ui-ux-pro-max` แบบ `--design-system --persist` ครั้งเดียว เก็บใน `design-system/` แล้ว merge ก่อนให้คนอื่นใช้
+- ทำหน้าจอ: `frontend-design` ภายใต้ design system นั้น
+- ก่อนส่ง: ค้น `ui-ux-pro-max` เรื่อง accessibility และ form
+- ก่อนบอกว่าเสร็จ: `verification-before-completion`
+
 ## จบงาน
 
 อัปเดต `docs/reports/praethiwa.md`, push branch และเปิด PR ตาม template ให้ PM merge

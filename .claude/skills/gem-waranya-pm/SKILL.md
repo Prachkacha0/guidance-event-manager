@@ -40,6 +40,14 @@ description: Use when วรัญญา (Waranya) or their AI works in Guidance
 
 ตรวจด้วย TC-11 และ TC-12 ผู้รีวิวคือคฑาวุฒิ
 
+## สกิลเสริม
+
+ใช้ตาม `docs/external-skills.md` ถ้าขัดกับไฟล์นี้หรือ team-rules ให้ยึดกติกาทีม
+
+- เตรียมคำถามและขอบเขต: `brainstorming`
+- ฟอร์มประกาศ: `ui-ux-pro-max` สำหรับ form และ feedback โดยใช้ design system ของแพรทิวา
+- ก่อนบอกว่าเสร็จ: `verification-before-completion`
+
 ## จบงาน
 
 อัปเดต `docs/reports/waranya.md`, push branch และเปิด PR ตาม template PR ของวรัญญาเองต้องได้รับอนุมัติจากคฑาวุฒิก่อน merge

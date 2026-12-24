@@ -6,11 +6,11 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
 const read = (path) => readFileSync(join(root, path), 'utf8').replaceAll('\r\n', '\n');
-const walk = (dir) =>
+const walk = (dir, skip = []) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    if (['.git', 'node_modules'].includes(e.name)) return [];
+    if (['.git', 'node_modules', '__pycache__', ...skip].includes(e.name)) return [];
     const path = join(dir, e.name);
-    return e.isDirectory() ? walk(path) : [path];
+    return e.isDirectory() ? walk(path, skip) : [path];
   });
 const defined = (path, pattern) => {
   const ids = [...read(path).matchAll(pattern)].map((m) => m[1]);
@@ -29,7 +29,15 @@ const known = new Set([
   ...defined('docs/decisions.md', /^\| (OQ-\d+) \|/gm),
 ]);
 
-for (const file of walk(root).filter((f) => f.endsWith('.md'))) {
+// สกิลภายนอกเก็บตามต้นฉบับ จึงไม่ตรวจลิงก์และรหัสอ้างอิงข้างใน
+const external = [
+  'brainstorming', 'diagnosing-superpowers', 'dispatching-parallel-agents', 'executing-plans',
+  'finishing-a-development-branch', 'frontend-design', 'receiving-code-review', 'requesting-code-review',
+  'subagent-driven-development', 'systematic-debugging', 'test-driven-development', 'ui-ux-pro-max',
+  'using-git-worktrees', 'using-superpowers', 'verification-before-completion', 'writing-plans', 'writing-skills',
+];
+
+for (const file of walk(root, external).filter((f) => f.endsWith('.md'))) {
   const name = relative(root, file);
   const text = readFileSync(file, 'utf8');
   for (const [, target] of text.matchAll(/\]\(([^)]+)\)/g)) {
@@ -41,9 +49,17 @@ for (const file of walk(root).filter((f) => f.endsWith('.md'))) {
   }
 }
 
-const skills = readdirSync(join(root, '.claude/skills')).sort();
+const allSkills = readdirSync(join(root, '.claude/skills')).sort();
+const skills = allSkills.filter((s) => s.startsWith('gem-'));
 const mirror = readdirSync(join(root, '.agents/skills')).sort();
-if (skills.join() !== mirror.join()) errors.push('รายชื่อ skill ใน .claude และ .agents ไม่ตรงกัน');
+if (allSkills.join() !== mirror.join()) errors.push('รายชื่อ skill ใน .claude และ .agents ไม่ตรงกัน');
+if (allSkills.filter((s) => !s.startsWith('gem-')).join() !== external.join()) errors.push('สกิลภายนอกไม่ตรงกับรายการที่อนุมัติ');
+const files = (base) => walk(join(root, base)).map((f) => relative(join(root, base), f)).sort();
+const claudeFiles = files('.claude/skills');
+if (claudeFiles.join() !== files('.agents/skills').join()) errors.push('ไฟล์ใน .claude/skills และ .agents/skills ไม่ครบเหมือนกัน');
+else
+  for (const f of claudeFiles)
+    if (!readFileSync(join(root, '.claude/skills', f)).equals(readFileSync(join(root, '.agents/skills', f)))) errors.push(`${f}: สองสำเนาไม่ตรงกัน`);
 if (skills.length !== 5) errors.push(`ต้องมี 5 skills แต่พบ ${skills.length}`);
 for (const skill of skills.filter((s) => mirror.includes(s))) {
   const text = read(`.claude/skills/${skill}/SKILL.md`);
@@ -107,4 +123,4 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`ผ่าน: ${skills.length} skills และ ${known.size} รหัสอ้างอิง (ไม่ได้ทดสอบแอป)`);
+console.log(`ผ่าน: ${skills.length} skills ของทีม, ${external.length} สกิลภายนอก และ ${known.size} รหัสอ้างอิง (ไม่ได้ทดสอบแอป)`);

@@ -46,7 +46,9 @@ git merge --no-edit main
 | `apps/web/src/features/public/`, `projects/`; `apps/api/src/modules/projects/` | แพรทิวา |
 | `apps/api/src/modules/registrations/`, `notifications/`; `apps/api/src/worker/`; `apps/web/src/features/registrations/` | ปรัชคฌา |
 | `docs/api-contract.md` | ทุกคน เฉพาะหัวข้อ API ของตน |
-| `docs/reports/<ชื่อ>.md` | เจ้าของชื่อ |
+| `design-system/` | แพรทิวา |
+| `docs/external-skills.md` | วรัญญา |
+| `docs/reports/<ชื่อ>.md`, `docs/plans/<ชื่อ>/` | เจ้าของชื่อ |
 
 ชื่อย่อในแถวเดียวกันอยู่ใต้ parent เดียวกับ path ก่อนหน้า เช่น `users/` คือ `apps/api/src/modules/users/`
 

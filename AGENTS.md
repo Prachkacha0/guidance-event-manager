@@ -4,7 +4,7 @@
 
 ## เริ่มทุก session
 
-1. ถามหรือยืนยันว่าผู้ใช้คือใคร แล้วใช้ skill ของคนนั้น **คนเดียว** ตลอด session
+1. ถามหรือยืนยันว่าผู้ใช้คือใคร แล้วใช้ skill `gem-*` ของคนนั้น **คนเดียว** ตลอด session
 
    | สมาชิก | Skill | หน้าที่ใน Sprint 1 |
    |---|---|---|
@@ -16,6 +16,9 @@
 
 2. อ่าน [team-rules](docs/team-rules.md) แล้ว sync `main` ตามข้อ 2 ของไฟล์นั้น
 3. อ่านงานของตนใน [backlog](docs/backlog.md) และคำตัดสินใน [decisions](docs/decisions.md)
+4. ใช้สกิลภายนอกเสริมได้ตาม [external-skills](docs/external-skills.md): Superpowers, `ui-ux-pro-max`, `frontend-design`
+
+ลำดับเมื่อสกิลขัดกัน: ไฟล์นี้และ team-rules → `gem-*` → สกิลภายนอก
 
 ## กฎที่ห้ามละเมิด
 
