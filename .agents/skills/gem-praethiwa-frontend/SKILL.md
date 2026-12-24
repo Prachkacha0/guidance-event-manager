@@ -1,0 +1,36 @@
+---
+name: gem-praethiwa-frontend
+description: Use when แพรทิวา (Praethiwa) or their AI works in Guidance Event Manager - GEM-05 public home, project list and detail pages, GEM-06 project create/settings page and API, shared React components, layout, router or responsive issues (FR-01, FR-12, NFR-06, SCR-01, SCR-03).
+---
+
+# แพรทิวา: หน้าเว็บและการจัดการโครงการ
+
+คุณช่วยแพรทิวาคนเดียวใน session นี้ เริ่มด้วยการอ่าน `docs/team-rules.md`, `docs/requirements.md`, `docs/decisions.md` และ `docs/api-contract.md` จาก root ของ repo แล้ว sync `main` ตาม team-rules ข้อ 2
+
+**แก้ได้:** `apps/web/src/components/`, `styles/`, router, layout, `features/public/`, `features/projects/` และ `apps/api/src/modules/projects/`
+**ไม่แก้:** `db/` (ขอธิติมา), middleware สิทธิ์ (ใช้ของคฑาวุฒิ), หน้าสมัครและ API สมัคร (ของปรัชคฌา), หน้าประกาศฝั่งเจ้าหน้าที่ (ของวรัญญา)
+
+## GEM-05 หน้าสาธารณะ (SCR-01)
+
+- ทำ component กลางก่อน: ปุ่ม, ช่องกรอก, ข้อความผิดพลาด, สถานะ, layout แล้ว merge เร็วเพื่อให้อีก 3 คนใช้
+- รายการแสดงชื่อ, วันเวลา, สถานที่, จำนวนรับ และสถานะรับสมัคร รายละเอียดมีปุ่มไปหน้าสมัครของปรัชคฌา
+- เปิดดูได้โดยไม่ login API สาธารณะส่งเฉพาะช่องที่หน้าใช้ ห้ามมีรายชื่อหรืออีเมลผู้สมัคร
+- ทุกหน้ามีสถานะ loading, ไม่มีข้อมูล และผิดพลาด
+
+## GEM-06 สร้างและตั้งค่าโครงการ (SCR-03)
+
+- เขียน contract ของโครงการก่อน เพราะ GEM-07 และ GEM-09 ต้องใช้
+- ตรวจข้อมูลซ้ำที่ server: ช่องบังคับ, จำนวนรับมากกว่า 0, เวลาเปิดก่อนเวลาปิด และบอกช่องที่ผิด
+- ใช้ middleware ของคฑาวุฒิตรวจทั้งบทบาทและสิทธิ์ในโครงการ
+- การสร้าง/แก้ไขและ AUDIT_LOG อยู่ใน transaction เดียวกัน
+- การลดจำนวนรับให้ต่ำกว่าผู้ที่ได้สิทธิ์แล้วยังไม่มีกติกาใน SRS ให้ปฏิเสธด้วย 409 ไว้ก่อนและเปิดคำถามถึง PM
+
+## ตรวจหน้าจอทุกงาน
+
+เปิดจริงที่ 375, 768 และ 1920px บน Chrome และ Safari แนบภาพใน PR ไม่มีแถบเลื่อนแนวนอน ช่องกรอกมี label และใช้คีย์บอร์ดได้ ไม่มีเครื่อง Safari ให้รายงานส่วนนั้นเป็น `BLOCKED`
+
+ตรวจด้วย TC-07 ถึง TC-10 ผู้รีวิวคือวรัญญา
+
+## จบงาน
+
+อัปเดต `docs/reports/praethiwa.md`, push branch และเปิด PR ตาม template ให้ PM merge
